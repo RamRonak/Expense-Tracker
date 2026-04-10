@@ -1,0 +1,116 @@
+.notifications-page-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 800px;
+}
+
+.notification-item {
+  padding: 20px;
+  transition: transform 0.2s, background 0.2s;
+  cursor: pointer;
+}
+
+.notification-item.unread {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--accent-white);
+}
+
+.notification-item.read {
+  opacity: 0.8;
+}
+
+.notification-item:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.notification-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+}
+
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Icon Variants */
+.notification-icon.alert {
+  background: rgba(248, 113, 113, 0.15); /* Red */
+  color: var(--accent-red);
+}
+
+.notification-icon.income {
+  background: rgba(74, 222, 128, 0.15); /* Green */
+  color: var(--accent-green);
+}
+
+.notification-icon.expense {
+  background: rgba(255, 255, 255, 0.1); /* White/Silver */
+  color: var(--text-primary);
+}
+
+.notification-icon.success {
+  background: rgba(74, 222, 128, 0.15); /* Green */
+  color: var(--accent-green);
+}
+
+.notification-icon.info {
+  background: rgba(59, 130, 246, 0.15); /* Blueish */
+  color: #60A5FA; 
+}
+
+.notification-details {
+  flex: 1;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.notification-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.notification-time {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.notification-message {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-white);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}

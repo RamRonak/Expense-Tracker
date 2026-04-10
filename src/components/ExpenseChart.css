@@ -1,0 +1,47 @@
+.expense-chart-card {
+  margin-bottom: 24px;
+}
+
+.chart-container {
+  width: 100%;
+  padding-top: 10px;
+}
+
+.chart-tooltip {
+  padding: 12px 16px;
+  border-radius: 8px;
+  min-width: 150px;
+}
+
+.tooltip-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+
+.tooltip-item {
+  font-size: 0.8125rem;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tooltip-item.expense {
+  color: var(--text-secondary);
+}
+
+.tooltip-item.expense .value {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.tooltip-item.income {
+  color: var(--accent-green);
+}
+
+.tooltip-item.income .value {
+  color: var(--accent-green);
+  font-weight: 600;
+}

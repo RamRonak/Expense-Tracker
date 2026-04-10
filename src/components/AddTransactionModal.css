@@ -1,0 +1,137 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.modal-card {
+  padding: 32px;
+  background: rgba(26, 26, 26, 0.95); /* Slightly more opaque background to stand out */
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modal-header h3 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  transform: rotate(90deg);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.type-toggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 8px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn.expense.active {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--accent-red);
+  box-shadow: 0 0 10px rgba(248, 113, 113, 0.2);
+}
+
+.toggle-btn.income.active {
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--accent-green);
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.2);
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row .input-group {
+  flex: 1;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.cancel-btn {
+  padding: 12px 24px;
+}
+
+/* Specific styling for the select to match inputs */
+select {
+  width: 100%;
+  padding-left: 44px;
+  background-color: transparent;
+  color: var(--text-primary);
+  appearance: none;
+}
+
+/* Use a background on options because they don't inherit backdrop-filter nicely on all OS */
+select option {
+  background: var(--bg-charcoal);
+  color: var(--text-primary);
+}
+
+/* Change icon color dynamically if valid input (optional visual touch) */
+.input-wrapper input:valid ~ .input-icon,
+.input-wrapper select:valid ~ .input-icon {
+  color: var(--accent-silver);
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
